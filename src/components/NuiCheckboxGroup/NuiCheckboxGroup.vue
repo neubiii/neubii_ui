@@ -143,9 +143,9 @@ function getCheckboxProps(value: string): NuiCheckboxGroupCheckboxProps {
 
 .nui-checkbox-group__helper,
 .nui-checkbox-group__error {
-  font-size: 0.875rem;
+  font-size: var(--nui-field-message-font-size);
   font-weight: var(--nui-font-weight-regular);
-  line-height: 1.4;
+  line-height: var(--nui-field-message-line-height);
 }
 
 .nui-checkbox-group__error {
