@@ -135,9 +135,9 @@ const radioProps = computed<NuiRadioGroupRadioProps>(() => ({
 
 .nui-radio-group__helper,
 .nui-radio-group__error {
-  font-size: 0.875rem;
+  font-size: var(--nui-field-message-font-size);
   font-weight: var(--nui-font-weight-regular);
-  line-height: 1.4;
+  line-height: var(--nui-field-message-line-height);
 }
 
 .nui-radio-group__error {

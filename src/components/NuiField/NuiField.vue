@@ -81,9 +81,9 @@ const controlProps = computed<NuiFieldControlProps>(() => {
 .nui-field__helper,
 .nui-field__error {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--nui-field-message-font-size);
   font-weight: var(--nui-font-weight-regular);
-  line-height: 1.4;
+  line-height: var(--nui-field-message-line-height);
 }
 
 .nui-field__error {

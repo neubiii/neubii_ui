@@ -57,6 +57,10 @@
   --nui-control-font-size: 1rem;
   --nui-control-line-height: 1.25;
 
+  /* Helper and error text of a field or group. */
+  --nui-field-message-font-size: 0.875rem;
+  --nui-field-message-line-height: 1.4;
+
   /* Shape */
   --nui-radius-md: 0.375rem;
 

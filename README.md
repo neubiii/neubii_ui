@@ -14,7 +14,7 @@ The goal is not a large catalog. Each component is treated as a public contract:
 - **Small, deliberate APIs.** Props describe component states, slots handle composition, and other native attributes fall through. Variants and sizes are typed unions.
 - **Token-driven styling.** Components use semantic CSS custom properties, not raw colors, and don't depend on host-application CSS.
 - **Accessibility as part of the API.** Stories document what each component handles and what stays the consumer's job, such as naming an icon-only button.
-- **Abstractions only when needed.** Shared tokens or helpers are added when a second component needs the same decision.
+- **Abstractions only when they pay off.** Shared tokens, helpers or components are extracted when they make a behavior or design decision meaningfully more consistent or easier to maintain, not just because code repeats.
 
 ## Components
 
