@@ -33,7 +33,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Unit tests
-        run: pnpm exec vitest run
+        run: pnpm exec vitest run --project=unit
+
+      # The Playwright version from the lockfile, so the browser matches its driver.
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Storybook accessibility tests
+        run: pnpm test:storybook
 
       - name: Type-check
         run: pnpm type-check

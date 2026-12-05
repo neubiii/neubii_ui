@@ -76,10 +76,10 @@ Customize appearance by overriding **semantic** tokens after importing `style.cs
 
 ## Quality
 
-- **Tests:** Vitest + Vue Test Utils, aimed at public behavior (rendered semantics, attributes, events, `v-model`, slots) rather than internals.
+- **Tests:** two Vitest projects. `unit`: Vue Test Utils in jsdom, aimed at public behavior (rendered semantics, attributes, events, `v-model`, slots) rather than internals. `storybook`: every story renders in headless Chromium and is checked with axe.
 - **Static checks:** `vue-tsc` type-checking, ESLint and oxlint.
-- **Accessibility:** the Storybook a11y addon checks stories while browsing. Automated checks catch only part of the issues, so they are not treated as proof of conformance.
-- **CI** (GitHub Actions, on pull requests and pushes to `main`): unit tests → type-check → lint → format check → library build → declaration build → Storybook build. On `main`, a separate job then deploys that same Storybook build to GitHub Pages. Only the deploy job can write to Pages; the rest of the workflow has read-only repository permissions, and only `esbuild`'s install script is allowed to run.
+- **Accessibility:** an axe violation in any story fails CI. Axe checks each story as first rendered, with its default args, so keyboard use, focus, screen-reader output and states after interaction still need manual testing. Automated checks are not proof of conformance.
+- **CI** (GitHub Actions, on pull requests and pushes to `main`): unit tests → Storybook accessibility tests → type-check → lint → format check → library build → declaration build → Storybook build. On `main`, a separate job then deploys that same Storybook build to GitHub Pages. Only the deploy job can write to Pages; the rest of the workflow has read-only repository permissions, and only `esbuild`'s install script is allowed to run.
 
 ## Development
 
@@ -89,7 +89,12 @@ Requires Node.js `^22.18.0 || >=24.12.0` and pnpm.
 pnpm dev               # playground
 pnpm storybook         # component workbench
 
-pnpm exec vitest run   # the checks CI runs
+# once, for the Storybook tests
+pnpm exec playwright install chromium
+
+# the checks CI runs
+pnpm exec vitest run --project=unit
+pnpm test:storybook    # stories + axe in headless Chromium
 pnpm type-check
 pnpm lint:check        # `pnpm lint` and `pnpm format` rewrite files
 pnpm format:check
